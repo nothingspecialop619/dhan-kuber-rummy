@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070709;
+    color: #f5efe0;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(90, 45, 130, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 90%, rgba(17, 122, 88, 0.16), transparent 60%),
+      #070709;
+    overflow-x: hidden;
+  }
+
+  /* Custom antique-gold scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0b12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a2d4c;
+    border-radius: 999px;
+    border: 2px solid #0d0b12;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c5a028;
+  }
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(180deg, #f9e9b0 0%, #d4af37 55%, #9e7719 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-royal-black transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(135deg, #f6de94 0%, #d4af37 50%, #a57d1a 100%);
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.28);
+  }
+  .btn-gold:hover:not(:disabled) {
+    box-shadow: 0 6px 28px rgba(212, 175, 55, 0.45);
+    filter: brightness(1.06);
+  }
+
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-[#F5EFE0] transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed border border-emerald-glow/40;
+    background: linear-gradient(135deg, #138a63 0%, #0a4d38 100%);
+    box-shadow: 0 4px 18px rgba(17, 122, 88, 0.3);
+  }
+  .btn-emerald:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  .btn-ghost-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium text-gold-light border border-gold/35 bg-royal-surface/70 backdrop-blur-sm transition-all duration-200 hover:border-gold hover:bg-gold/10 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .royal-card {
+    @apply rounded-2xl border border-gold/20 bg-royal-surface/85 backdrop-blur-md;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .royal-input {
+    @apply w-full rounded-xl border border-royal-border bg-royal-obsidian/90 px-4 py-2.5 text-sm text-[#F5EFE0] placeholder:text-[#8E849C] focus:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/20 transition;
+  }
+}
+
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(245, 218, 138, 0.14) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 4.5s linear infinite;
+  pointer-events: none;
+}
+
+.ornate-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2D1640"/>
+      <stop offset="55%" stop-color="#0D0B12"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8E5A7"/>
+      <stop offset="48%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8C6812"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19A97B"/>
+      <stop offset="100%" stop-color="#063526"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="108" stroke="url(#gold)" stroke-width="5" opacity="0.9"/>
+  <circle cx="128" cy="128" r="97" stroke="url(#gold)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65"/>
+  <!-- Royal Lotus Base -->
+  <path d="M58 172 C74 152, 98 158, 128 184 C158 158, 182 152, 198 172 C176 196, 152 204, 128 204 C104 204, 80 196, 58 172 Z" fill="url(#gold)" opacity="0.92"/>
+  <path d="M84 166 C98 144, 114 146, 128 168 C142 146, 158 144, 172 166 C158 180, 144 186, 128 186 C112 186, 98 180, 84 166 Z" fill="url(#emerald)"/>
+  <!-- Kuber Crown / Kalash Crest -->
+  <path d="M128 42 L152 78 L188 64 L174 114 L128 102 L82 114 L68 64 L104 78 Z" fill="url(#gold)" stroke="#F8E5A7" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Central Emerald Diamond / Rummy Suit Emblem -->
+  <path d="M128 96 L160 128 L128 160 L96 128 Z" fill="url(#emerald)" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M128 110 L144 128 L128 146 L112 128 Z" fill="url(#gold)"/>
+  <!-- Crown Jewels -->
+  <circle cx="128" cy="40" r="7" fill="#F8E5A7"/>
+  <circle cx="67" cy="63" r="5" fill="#F8E5A7"/>
+  <circle cx="189" cy="63" r="5" fill="#F8E5A7"/>
+</svg>
