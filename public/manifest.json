@@ -1,0 +1,34 @@
+{
+  "name": "DHAN KUBER RUMMY - धन कुबेर रम्मी",
+  "short_name": "Kuber Rummy",
+  "description": "शाही अंदाज़, शानदार खेल — Free-to-play royal 13-card Indian Rummy entertainment platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070709",
+  "theme_color": "#D4AF37",
+  "lang": "en-IN",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Rummy",
+      "short_name": "Play",
+      "url": "/lobby",
+      "description": "Jump straight to the Rummy lobby"
+    },
+    {
+      "name": "Daily Rewards",
+      "short_name": "Wallet",
+      "url": "/wallet",
+      "description": "Claim your daily free virtual chips"
+    }
+  ]
+}
