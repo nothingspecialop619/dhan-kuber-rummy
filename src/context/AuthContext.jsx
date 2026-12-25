@@ -184,29 +184,83 @@ export function AuthProvider({ children }) {
     let subscription = null;
 
     async function loadProfileForSession(session) {
-      const uid = session?.user?.id;
-      if (!uid) {
+      const sUser = session?.user;
+      if (!sUser?.id) {
         if (active) setUser(null);
         return;
       }
-      const { data: profile } = await supabase.from('profiles').select('*').eq('id', uid).single();
-      if (profile && active) {
-        setUser(mapSupabaseProfile(profile, session.user.email));
+
+      // Immediately hydrate a safe fallback from the verified Supabase session so
+      // Google OAuth users never get bounced back to /auth while the profile loads.
+      const meta = sUser.user_metadata || {};
+      const emailPrefix = String(sUser.email || 'player').split('@')[0].replace(/[^a-zA-Z0-9_]/g, '').slice(0, 20) || 'royal_player';
+      const fallbackUser = {
+        id: sUser.id,
+        email: sUser.email,
+        username: meta.username || emailPrefix,
+        displayName: meta.full_name || meta.name || meta.display_name || emailPrefix,
+        avatarId: meta.avatar_id || 'royal_king',
+        avatarUrl: meta.avatar_url || meta.picture || null,
+        bio: '',
+        role: 'user',
+        language: meta.language || 'en',
+        virtualChips: 5000,
+        shahiDiamonds: 0,
+        royalPassActive: false,
+        jetpackBestDistance: 0,
+        xp: 0,
+        level: 1,
+        matchesPlayed: 0,
+        matchesWon: 0,
+        currentStreak: 0,
+        bestStreak: 0,
+        loginStreak: 0,
+        lastDailyClaimAt: null,
+        equippedCardBack: 'royal_obsidian_gold',
+        equippedTable: 'emerald_maharaja',
+        equippedBadge: null,
+        equippedTheme: 'kuber_classic',
+        ownedCosmetics: ['royal_obsidian_gold', 'emerald_maharaja', 'kuber_classic'],
+        isSuspended: false,
+        suspendedReason: null,
+        createdAt: sUser.created_at || new Date().toISOString(),
+      };
+
+      try {
+        const { data: profile, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', sUser.id)
+          .maybeSingle();
+        if (profile && !error && active) {
+          setUser({
+            ...mapSupabaseProfile(profile, sUser.email),
+            avatarUrl: meta.avatar_url || meta.picture || null,
+          });
+        } else if (active) {
+          setUser(fallbackUser);
+        }
+      } catch (err) {
+        logClientError({ source: 'load_profile', message: err.message });
+        if (active) setUser(fallbackUser);
       }
     }
 
     async function bootstrap() {
       try {
         if (isSupabaseConfigured && supabase) {
+          // Listen first so PKCE / hash OAuth events are never missed
+          const sub = supabase.auth.onAuthStateChange(async (_event, session) => {
+            if (!active) return;
+            await loadProfileForSession(session);
+            if (active) setLoading(false);
+          });
+          subscription = sub?.data?.subscription || null;
+
           const { data } = await supabase.auth.getSession();
           if (data?.session && active) {
             await loadProfileForSession(data.session);
           }
-          const sub = supabase.auth.onAuthStateChange(async (_event, session) => {
-            if (!active) return;
-            await loadProfileForSession(session);
-          });
-          subscription = sub?.data?.subscription || null;
         } else {
           const sessionId = localStorage.getItem(SESSION_KEY);
           if (sessionId) {
@@ -388,7 +442,7 @@ export function AuthProvider({ children }) {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        redirectTo: `${window.location.origin}/auth`,
       },
     });
     if (error) return { error: error.message };

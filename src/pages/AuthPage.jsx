@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom';
 import { Mail, Lock, User, Sparkles, ShieldCheck, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { KuberEmblem } from '../components/KuberEmblem';
@@ -20,12 +20,19 @@ export function AuthPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const { login, register, loginWithGoogle, isSupabaseConfigured } = useAuth();
+  const { user, loading, login, register, loginWithGoogle, isSupabaseConfigured } = useAuth();
   const { pushToast } = useStore();
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from || '/dashboard';
+
+  // Auto-redirect away from /auth once Google OAuth or email login succeeds
+  useEffect(() => {
+    if (!loading && user) {
+      navigate(redirectTo, { replace: true });
+    }
+  }, [loading, user, navigate, redirectTo]);
 
   const handleGoogleSignIn = async () => {
     setError('');
