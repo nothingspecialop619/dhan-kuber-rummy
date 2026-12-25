@@ -160,7 +160,7 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                 <Link to="/games" className="btn-gold px-7 py-3.5 text-sm sm:text-base">
                   <Play className="w-4 h-4 fill-current" />
-                  {lang === 'hi' ? 'सभी 7 गेम खेलें' : 'Explore 7 Games'}
+                  {lang === 'hi' ? 'सभी 9 गेम खेलें' : 'Explore 9 Games'}
                 </Link>
                 <Link to="/battle-zone" className="btn-emerald px-6 py-3.5 text-sm sm:text-base">
                   <Flame className="w-4 h-4" />
@@ -281,7 +281,7 @@ export function LandingPage() {
           </h2>
           <div className="pt-1">
             <Link to="/games" className="text-xs font-semibold text-emerald-glow hover:underline inline-flex items-center gap-1">
-              {lang === 'hi' ? 'सभी 7 गेम और लाइव मैचमेकिंग देखें →' : 'View All 7 Games & Live Matchmaking →'}
+              {lang === 'hi' ? 'सभी 9 गेम और लाइव मैचमेकिंग देखें →' : 'View All 9 Games & Live Matchmaking →'}
             </Link>
           </div>
         </div>

@@ -7,7 +7,7 @@ export const translations = {
     nav: {
       home: 'Home',
       lobby: 'Play Rummy',
-      games: 'All 7 Games',
+      games: 'All 9 Games',
       jetpack: 'Jetpack Dash',
       dashboard: 'Dashboard',
       wallet: 'Wallet',
@@ -61,7 +61,7 @@ export const translations = {
     nav: {
       home: 'होम',
       lobby: 'रम्मी खेलें',
-      games: 'सभी 7 गेम',
+      games: 'सभी 9 गेम',
       jetpack: 'जेटपैक डैश',
       dashboard: 'डैशबोर्ड',
       wallet: 'वॉलेट',

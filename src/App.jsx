@@ -26,6 +26,8 @@ import { ShahiLudoPage } from './pages/ShahiLudoPage';
 import { Kuber2048Page } from './pages/Kuber2048Page';
 import { SkyJumpPage } from './pages/SkyJumpPage';
 import { BrickBreakerPage } from './pages/BrickBreakerPage';
+import { MindQuestPage } from './pages/MindQuestPage';
+import { MayaVillagePage } from './pages/MayaVillagePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -53,6 +55,8 @@ export default function App() {
           <Route path="/2048" element={<Kuber2048Page />} />
           <Route path="/sky-jump" element={<SkyJumpPage />} />
           <Route path="/brick-breaker" element={<BrickBreakerPage />} />
+          <Route path="/mind-quest" element={<MindQuestPage />} />
+          <Route path="/maya-village" element={<MayaVillagePage />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />

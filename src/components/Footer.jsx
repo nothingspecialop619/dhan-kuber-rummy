@@ -43,7 +43,9 @@ export function Footer() {
               Platform
             </h4>
             <ul className="space-y-2 text-xs text-[#BEB5CA]">
-              <li><Link to="/games" className="hover:text-gold-light transition font-semibold text-gold-light">All 7 Games & Matchmaking</Link></li>
+              <li><Link to="/games" className="hover:text-gold-light transition font-semibold text-gold-light">All 9 Games & Matchmaking</Link></li>
+              <li><Link to="/maya-village" className="hover:text-gold-light transition">Maya Village (Story RPG)</Link></li>
+              <li><Link to="/mind-quest" className="hover:text-gold-light transition">Chanakya Mind Quest (Brain)</Link></li>
               <li><Link to="/lobby" className="hover:text-gold-light transition">Play 13-Card Rummy</Link></li>
               <li><Link to="/battle-zone" className="hover:text-gold-light transition">Kuber Battle Zone (Mini Royale)</Link></li>
               <li><Link to="/jetpack" className="hover:text-gold-light transition">Kuber Jetpack Dash (Arcade)</Link></li>

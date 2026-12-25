@@ -9,6 +9,8 @@ import {
   Grid3x3,
   ArrowUpCircle,
   Blocks,
+  Brain,
+  Swords,
   Trophy,
   Sparkles,
   Radio,
@@ -30,6 +32,8 @@ const ICONS = {
   Grid3x3,
   ArrowUpCircle,
   Blocks,
+  Brain,
+  Swords,
 };
 
 export function GamesHubPage() {
@@ -110,12 +114,12 @@ export function GamesHubPage() {
                 : 'Live Matchmaking Ready • Instant AI Backfill'}
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold gold-text">
-              {lang === 'hi' ? 'शाही मल्टी-गेम हब (7 गेम)' : 'Royal Multi-Game Hub (7 Games)'}
+              {lang === 'hi' ? 'शाही मल्टी-गेम हब (9 गेम)' : 'Royal Multi-Game Hub (9 Games)'}
             </h1>
             <p className="text-xs sm:text-sm text-[#CFC6DA] max-w-2xl">
               {lang === 'hi'
-                ? 'रम्मी, मिनी बैटल रॉयल, जेटपैक डैश, शाही लूडो, 2048 और आर्केड गेम — एक ही वॉलेट, XP, रॉयल पास और लीडरबोर्ड के साथ!'
-                : 'Play Rummy, Mini Battle Royale, Jetpack Dash, Shahi Ludo, 2048 & Arcade classics — all sharing one free Wallet, XP, Cosmetics & Royal Pass!'}
+                ? 'रम्मी, मिनी बैटल रॉयल, जेटपैक डैश, शाही लूडो, 2048, ब्रेन क्वेस्ट और माया ग्राम एडवेंचर RPG — एक ही वॉलेट, XP, रॉयल पास और लीडरबोर्ड के साथ!'
+                : 'Play Rummy, Mini Battle Royale, Jetpack Dash, Shahi Ludo, 2048, Brain Quest & Maya Village Story RPG — all sharing one free Wallet, XP, Cosmetics & Royal Pass!'}
             </p>
           </div>
 
