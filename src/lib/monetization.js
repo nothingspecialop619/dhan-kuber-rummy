@@ -1,7 +1,7 @@
 // Compliant Free-to-Play Monetization Config (AdSense H5/Display + Optional Creator Support)
 // Zero real-money wagering, zero personal UPI QR exposed, zero pay-to-win mechanics.
 
-export const ADSENSE_CLIENT_ID = import.meta.env.VITE_ADSENSE_CLIENT_ID || '';
+export const ADSENSE_CLIENT_ID = import.meta.env.VITE_ADSENSE_CLIENT_ID || 'ca-pub-4793531689525873';
 export const SUPPORT_LINK_URL = import.meta.env.VITE_SUPPORT_LINK_URL || '';
 export const REWARDED_AD_POINTS = 250;
 export const MAX_REWARDED_ADS_PER_DAY = 5;
@@ -14,6 +14,10 @@ let scriptInjected = false;
 
 export function loadAdSenseScript() {
   if (!isAdSenseConfigured || scriptInjected || typeof document === 'undefined') return;
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) {
+    scriptInjected = true;
+    return;
+  }
   scriptInjected = true;
   const script = document.createElement('script');
   script.async = true;

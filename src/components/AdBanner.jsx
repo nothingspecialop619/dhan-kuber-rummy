@@ -75,7 +75,9 @@ export function AdBanner({ slot, className = '', compact = false }) {
             Advertisement • {slot.label}
           </div>
           <div className="text-[11px] text-[#B8AFC4]">
-            Add <code className="text-gold-light">VITE_ADSENSE_CLIENT_ID</code> in <code>.env.local</code> to activate live Google AdSense revenue.
+            {isAdSenseConfigured
+              ? 'Google AdSense Auto Ads active — pending Google site approval.'
+              : 'Sponsored slot ready — Google AdSense Auto Ads verifying.'}
           </div>
         </div>
       </div>

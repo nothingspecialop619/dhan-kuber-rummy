@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/games</loc><priority>0.95</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/lobby</loc><priority>0.9</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/battle-zone</loc><priority>0.9</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/jetpack</loc><priority>0.9</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/ludo</loc><priority>0.85</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/2048</loc><priority>0.85</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/sky-jump</loc><priority>0.8</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/brick-breaker</loc><priority>0.8</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/mind-quest</loc><priority>0.85</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/maya-village</loc><priority>0.9</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/shop</loc><priority>0.7</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/leaderboard</loc><priority>0.7</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/legal/privacy</loc><priority>0.4</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/legal/terms</loc><priority>0.4</priority></url>
+  <url><loc>https://dhan-kuber-rummy-live.vercel.app/legal/support</loc><priority>0.5</priority></url>
+</urlset>
