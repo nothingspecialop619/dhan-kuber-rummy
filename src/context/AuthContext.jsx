@@ -147,46 +147,66 @@ export function AuthProvider({ children }) {
     setAllUsers(db.map(stripSensitive));
   }, []);
 
-  // Load initial session
+  const mapSupabaseProfile = useCallback((profile, email) => ({
+    id: profile.id,
+    email,
+    username: profile.username,
+    displayName: profile.display_name,
+    avatarId: profile.avatar_id,
+    bio: profile.bio || '',
+    role: profile.role,
+    language: profile.language,
+    virtualChips: Number(profile.virtual_chips),
+    shahiDiamonds: Number(profile.shahi_diamonds || 0),
+    royalPassActive: Boolean(profile.royal_pass_active),
+    jetpackBestDistance: Number(profile.jetpack_best_distance || 0),
+    xp: profile.xp,
+    level: profile.level,
+    matchesPlayed: profile.matches_played,
+    matchesWon: profile.matches_won,
+    currentStreak: profile.current_streak,
+    bestStreak: profile.best_streak,
+    loginStreak: profile.login_streak,
+    lastDailyClaimAt: profile.last_daily_claim_at,
+    equippedCardBack: profile.equipped_card_back,
+    equippedTable: profile.equipped_table,
+    equippedBadge: profile.equipped_badge,
+    equippedTheme: profile.equipped_theme,
+    ownedCosmetics: ['royal_obsidian_gold', 'emerald_maharaja', 'kuber_classic'],
+    isSuspended: profile.is_suspended,
+    suspendedReason: profile.suspended_reason,
+    createdAt: profile.created_at,
+  }), []);
+
+  // Load initial session & listen for Google OAuth redirects
   useEffect(() => {
     let active = true;
+    let subscription = null;
+
+    async function loadProfileForSession(session) {
+      const uid = session?.user?.id;
+      if (!uid) {
+        if (active) setUser(null);
+        return;
+      }
+      const { data: profile } = await supabase.from('profiles').select('*').eq('id', uid).single();
+      if (profile && active) {
+        setUser(mapSupabaseProfile(profile, session.user.email));
+      }
+    }
+
     async function bootstrap() {
       try {
         if (isSupabaseConfigured && supabase) {
           const { data } = await supabase.auth.getSession();
-          const uid = data?.session?.user?.id;
-          if (uid && active) {
-            const { data: profile } = await supabase.from('profiles').select('*').eq('id', uid).single();
-            if (profile && active) {
-              setUser({
-                id: profile.id,
-                email: data.session.user.email,
-                username: profile.username,
-                displayName: profile.display_name,
-                avatarId: profile.avatar_id,
-                bio: profile.bio || '',
-                role: profile.role,
-                language: profile.language,
-                virtualChips: Number(profile.virtual_chips),
-                xp: profile.xp,
-                level: profile.level,
-                matchesPlayed: profile.matches_played,
-                matchesWon: profile.matches_won,
-                currentStreak: profile.current_streak,
-                bestStreak: profile.best_streak,
-                loginStreak: profile.login_streak,
-                lastDailyClaimAt: profile.last_daily_claim_at,
-                equippedCardBack: profile.equipped_card_back,
-                equippedTable: profile.equipped_table,
-                equippedBadge: profile.equipped_badge,
-                equippedTheme: profile.equipped_theme,
-                ownedCosmetics: ['royal_obsidian_gold', 'emerald_maharaja', 'kuber_classic'],
-                isSuspended: profile.is_suspended,
-                suspendedReason: profile.suspended_reason,
-                createdAt: profile.created_at,
-              });
-            }
+          if (data?.session && active) {
+            await loadProfileForSession(data.session);
           }
+          const sub = supabase.auth.onAuthStateChange(async (_event, session) => {
+            if (!active) return;
+            await loadProfileForSession(session);
+          });
+          subscription = sub?.data?.subscription || null;
         } else {
           const sessionId = localStorage.getItem(SESSION_KEY);
           if (sessionId) {
@@ -204,8 +224,9 @@ export function AuthProvider({ children }) {
     bootstrap();
     return () => {
       active = false;
+      subscription?.unsubscribe?.();
     };
-  }, []);
+  }, [mapSupabaseProfile]);
 
   const updateUserRecord = useCallback(
     (userId, updater) => {
@@ -360,6 +381,20 @@ export function AuthProvider({ children }) {
     return { user: safe };
   }, []);
 
+  const loginWithGoogle = useCallback(async () => {
+    if (!isSupabaseConfigured || !supabase) {
+      return { error: 'Google Sign-In requires Supabase live backend.' };
+    }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/dashboard`,
+      },
+    });
+    if (error) return { error: error.message };
+    return { ok: true };
+  }, []);
+
   const logout = useCallback(async () => {
     if (isSupabaseConfigured && supabase) {
       await supabase.auth.signOut();
@@ -420,6 +455,7 @@ export function AuthProvider({ children }) {
         isSupabaseConfigured,
         register,
         login,
+        loginWithGoogle,
         logout,
         updateProfile,
         updateUserRecord,
