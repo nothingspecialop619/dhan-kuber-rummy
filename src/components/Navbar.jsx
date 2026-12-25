@@ -31,8 +31,8 @@ export function Navbar() {
   const navLinks = user
     ? [
         { to: '/dashboard', label: t.nav.dashboard },
+        { to: '/games', label: t.nav.games },
         { to: '/lobby', label: t.nav.lobby },
-        { to: '/jetpack', label: t.nav.jetpack },
         { to: '/wallet', label: t.nav.wallet },
         { to: '/shop', label: t.nav.shop },
         { to: '/leaderboard', label: t.nav.leaderboard },
@@ -40,8 +40,8 @@ export function Navbar() {
       ]
     : [
         { to: '/', label: t.nav.home },
+        { to: '/games', label: t.nav.games },
         { to: '/lobby', label: t.nav.lobby },
-        { to: '/jetpack', label: t.nav.jetpack },
         { to: '/shop', label: t.nav.shop },
         { to: '/leaderboard', label: t.nav.leaderboard },
       ];

@@ -438,6 +438,45 @@ export function StoreProvider({ children }) {
     [user, updateUserRecord]
   );
 
+  const recordArcadeReward = useCallback(
+    ({ gameId, gameName, points = 0, xp = 0, summaryText = '' }) => {
+      const safePts = Math.max(0, Math.min(800, Math.round(points)));
+      const safeXp = Math.max(0, Math.min(350, Math.round(xp)));
+      if (!user) return { pointsEarned: 0, xpEarned: 0 };
+
+      const newBalance = (user.virtualChips || 0) + safePts;
+      updateUserRecord(user.id, (prev) => ({
+        virtualChips: newBalance,
+        xp: (prev.xp || 0) + safeXp,
+        arcadeRuns: {
+          ...(prev.arcadeRuns || {}),
+          [gameId]: ((prev.arcadeRuns || {})[gameId] || 0) + 1,
+        },
+      }));
+
+      if (safePts > 0) {
+        setStore((prev) => ({
+          ...prev,
+          transactions: [
+            {
+              id: `tx_arc_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+              userId: user.id,
+              type: 'match_reward',
+              amount: safePts,
+              balanceAfter: newBalance,
+              description: summaryText || `${gameName} Reward`,
+              createdAt: new Date().toISOString(),
+            },
+            ...prev.transactions,
+          ],
+        }));
+      }
+
+      return { pointsEarned: safePts, xpEarned: safeXp };
+    },
+    [user, updateUserRecord]
+  );
+
   const recordMatchResult = useCallback(
     ({ mode = 'practice_ai', roomName = 'Royal Practice Table', result, points, winnerName, opponents, wildJokerRank, turnsCount }) => {
       if (!user) return null;
@@ -946,6 +985,7 @@ export function StoreProvider({ children }) {
         equipCosmetic,
         recordMatchResult,
         recordJetpackResult,
+        recordArcadeReward,
         claimAchievement,
         claimedAchievementsForUser: store.claimedAchievements[user?.id] || [],
         createRoom,

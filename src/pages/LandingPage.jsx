@@ -158,18 +158,18 @@ export function LandingPage() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                <Link to={user ? '/lobby' : '/lobby?mode=practice'} className="btn-gold px-7 py-3.5 text-sm sm:text-base">
+                <Link to="/games" className="btn-gold px-7 py-3.5 text-sm sm:text-base">
                   <Play className="w-4 h-4 fill-current" />
-                  {t.hero.ctaPlay}
+                  {lang === 'hi' ? 'सभी 7 गेम खेलें' : 'Explore 7 Games'}
                 </Link>
-                <Link to="/jetpack" className="btn-emerald px-6 py-3.5 text-sm sm:text-base">
+                <Link to="/battle-zone" className="btn-emerald px-6 py-3.5 text-sm sm:text-base">
                   <Flame className="w-4 h-4" />
-                  {lang === 'hi' ? 'जेटपैक डैश' : 'Jetpack Dash'}
+                  {lang === 'hi' ? 'बैटल ज़ोन' : 'Battle Zone'}
                 </Link>
-                <a href="#how-to-play" className="btn-ghost-gold px-5 py-3.5 text-sm sm:text-base">
+                <Link to="/lobby?mode=practice" className="btn-ghost-gold px-5 py-3.5 text-sm sm:text-base">
                   <BookOpen className="w-4 h-4" />
-                  {t.hero.ctaHow}
-                </a>
+                  {lang === 'hi' ? 'रम्मी खेलें' : 'Play Rummy'}
+                </Link>
               </div>
 
               <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-gold/15">
@@ -277,8 +277,13 @@ export function LandingPage() {
             {lang === 'hi' ? 'विशेष खेल मोड' : 'Featured Modes'}
           </div>
           <h2 className="font-display text-3xl font-bold gold-text">
-            {lang === 'hi' ? 'अपनी शाही मेज़ चुनें' : 'Choose Your Royal Table'}
+            {lang === 'hi' ? 'अपना पसंदीदा शाही गेम चुनें' : 'Choose Your Royal Game'}
           </h2>
+          <div className="pt-1">
+            <Link to="/games" className="text-xs font-semibold text-emerald-glow hover:underline inline-flex items-center gap-1">
+              {lang === 'hi' ? 'सभी 7 गेम और लाइव मैचमेकिंग देखें →' : 'View All 7 Games & Live Matchmaking →'}
+            </Link>
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

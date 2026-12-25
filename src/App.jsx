@@ -20,6 +20,12 @@ import { AdminPage } from './pages/AdminPage';
 import { LegalPage } from './pages/LegalPage';
 import { SupportCreatorPage } from './pages/SupportCreatorPage';
 import { JetpackDashPage } from './pages/JetpackDashPage';
+import { GamesHubPage } from './pages/GamesHubPage';
+import { BattleZonePage } from './pages/BattleZonePage';
+import { ShahiLudoPage } from './pages/ShahiLudoPage';
+import { Kuber2048Page } from './pages/Kuber2048Page';
+import { SkyJumpPage } from './pages/SkyJumpPage';
+import { BrickBreakerPage } from './pages/BrickBreakerPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -41,6 +47,12 @@ export default function App() {
           <Route path="/lobby" element={<LobbyPage />} />
           <Route path="/play" element={<GameTablePage />} />
           <Route path="/jetpack" element={<JetpackDashPage />} />
+          <Route path="/games" element={<GamesHubPage />} />
+          <Route path="/battle-zone" element={<BattleZonePage />} />
+          <Route path="/ludo" element={<ShahiLudoPage />} />
+          <Route path="/2048" element={<Kuber2048Page />} />
+          <Route path="/sky-jump" element={<SkyJumpPage />} />
+          <Route path="/brick-breaker" element={<BrickBreakerPage />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
