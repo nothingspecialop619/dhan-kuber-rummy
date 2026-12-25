@@ -52,6 +52,8 @@ create policy "profiles_update_self_safe"
     auth.uid() = id
     and role = (select p.role from public.profiles p where p.id = auth.uid())
     and virtual_chips = (select p.virtual_chips from public.profiles p where p.id = auth.uid())
+    and shahi_diamonds = (select p.shahi_diamonds from public.profiles p where p.id = auth.uid())
+    and royal_pass_active = (select p.royal_pass_active from public.profiles p where p.id = auth.uid())
     and is_suspended = (select p.is_suspended from public.profiles p where p.id = auth.uid())
     and matches_played = (select p.matches_played from public.profiles p where p.id = auth.uid())
     and matches_won = (select p.matches_won from public.profiles p where p.id = auth.uid())
